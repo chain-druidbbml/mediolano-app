@@ -11,8 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 
-const RegisterArt = () => {
-
+export default function ArtRegistrationPage() {
   const [formData, setFormData] = useState({
     title: '',
     artistName: '',
@@ -41,18 +40,17 @@ const RegisterArt = () => {
     alert('Art registration submitted successfully!')
   }
 
-
   return (
-    <>
-    <div className="grid items-center justify-items-center min-h-screen p-4 pb-20 gap-8 sm:p-10]">
-    <main className="flex flex-col gap-4 row-start-2 items-center">
-      
-      
-
-
-       <div className="flex items-center justify-between mb-8">
+    <div className="container mx-auto px-4 py-8">
+      <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold">Art Registration</h1>
-        
+        <Link
+          href="/templates"
+          className="flex items-center text-sm font-medium text-muted-foreground hover:underline"
+        >
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Templates
+        </Link>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-2">
@@ -297,12 +295,6 @@ const RegisterArt = () => {
           </Card>
         </div>
       </div>
-
-
-
-      </main>
-      </div>
-    </>
-  );
-};
-export default RegisterArt;
+    </div>
+  )
+}
