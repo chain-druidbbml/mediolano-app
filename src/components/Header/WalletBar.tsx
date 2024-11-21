@@ -7,7 +7,7 @@ const WalletBar: React.FC = () => {
   const { address } = useAccount();
 
   return (
-    <div className="flex flex-col items-center space-y-4 bg-blue/15">
+    <div className="flex flex-col items-center space-y-4 bg-blue/15 hidden md:flex md:flex-1">
       {!address ? (
         <div className="flex flex-wrap justify-center gap-2">
           {connectors.map((connector) => (
@@ -16,7 +16,7 @@ const WalletBar: React.FC = () => {
               onClick={() => connect({ connector })}
               className="rounded shadow text-sm py-2 px-4 hover:bg-blue/10"
             >
-              Connect {/*connector.id*/}
+              Connect {connector.id}
             </button>
           ))}
         </div>
